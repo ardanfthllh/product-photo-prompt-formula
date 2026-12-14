@@ -40,6 +40,7 @@ const charCount = [...entry].length;
 const wordCount = countWords(entry);
 
 assert(entry.trim().length > 0, "entry is empty");
+assert(!/\t| {2}/.test(entry), "entry must use single spaces, no tabs");
 assert(charCount >= 1 && charCount <= MAX_CHARS, `${charCount} chars, gate allows 1-${MAX_CHARS}`);
 assert(wordCount <= MAX_WORDS, `${wordCount} words, brief allows under 120`);
 
